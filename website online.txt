@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minimap Grid</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #222;
+  }
+  .minimap {
+    display: grid;
+    grid-template-columns: repeat(20, 20px);
+    grid-template-rows: repeat(20, 20px);
+    gap: 2px;
+    background: #111;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .pixel {
+    width: 20px;
+    height: 20px;
+    background: #444;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+  }
+  .pixel.active {
+    background: #0f0;
+  }
+</style>
+</head>
+<body>
+
+<div class="minimap" id="minimap">
+  <!-- pixels will be here -->
+</div>
+
+<script>
+  const minimap = document.getElementById('minimap');
+  const totalPixels = 20 * 20; // 20x20 grid
+
+  // Create pixel divs
+  for (let i = 0; i < totalPixels; i++) {
+    const pixel = document.createElement('div');
+    pixel.classList.add('pixel');
+
+    // Example: toggle active on click (simulate a bot update)
+    pixel.addEventListener('click', () => {
+      pixel.classList.toggle('active');
+    });
+
+    minimap.appendChild(pixel);
+  }
+</script>
+
+</body>
+</html>
